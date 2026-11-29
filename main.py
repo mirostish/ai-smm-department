@@ -19,16 +19,16 @@ def main():
 
     parser.add_argument(
         "--scenario",
-        choices=["baseline", "stress"],
+        choices=["baseline", "stress", "revision"],
         default="baseline"
     )
 
     args = parser.parse_args()
 
     task = (
-        BASELINE_TASK
-        if args.scenario == "baseline"
-        else STRESS_TASK
+        STRESS_TASK
+        if args.scenario == "stress"
+        else BASELINE_TASK
     )
 
     print("=" * 60)

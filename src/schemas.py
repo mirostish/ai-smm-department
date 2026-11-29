@@ -89,3 +89,34 @@ class PublisherResult(BaseModel):
         min_length=3,
         max_length=3
     )
+
+class SinglePromptResult(BaseModel):
+
+    strategy: StrategyResult
+
+    posts: list[PublishedPost] = Field(
+        min_length=3,
+        max_length=3
+    )
+
+class QualityEvaluation(BaseModel):
+
+    relevance: int = Field(ge=0, le=10)
+
+    plan_consistency: int = Field(ge=0, le=10)
+
+    practical_value: int = Field(ge=0, le=10)
+
+    creativity: int = Field(ge=0, le=10)
+
+    language_quality: int = Field(ge=0, le=10)
+
+    cta_quality: int = Field(ge=0, le=10)
+
+    platform_adaptation: int = Field(ge=0, le=10)
+
+    factual_reliability: int = Field(ge=0, le=10)
+
+    weaknesses: list[str]
+
+    explanation: str

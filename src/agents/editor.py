@@ -46,6 +46,58 @@ def editor_node(state: SMMState) -> dict:
             "и дни из контент-плана Стратега"
         )
 
+    # Детерминированные проверки
+
+    for post in state["drafts"]:
+
+        day = post["day"]
+
+        if not post["headline"].strip():
+
+            result["approved"] = False
+
+            result["issues"].append(
+                f"{day}: отсутствует заголовок"
+            )
+
+            result["required_changes"].append(
+                f"{day}: добавь заголовок поста"
+            )
+
+        if not post["cta"].strip():
+
+            result["approved"] = False
+
+            result["issues"].append(
+                f"{day}: отсутствует CTA"
+            )
+
+            result["required_changes"].append(
+                f"{day}: добавь конкретный призыв "
+                "к действию"
+            )
+
+        if len(post["text"].strip()) < 300:
+
+            result["approved"] = False
+
+            result["issues"].append(
+                f"{day}: недостаточный объем текста"
+            )
+
+            result["required_changes"].append(
+                f"{day}: раскрой тему подробнее "
+                "и добавь практические примеры"
+            )
+
+    if result["required_changes"]:
+
+        result["approved"] = False
+
+        result["score"] = min(
+            result["score"], 7
+        )
+
     # Проверяем согласованность решения модели
 
     if result["score"] < 8:

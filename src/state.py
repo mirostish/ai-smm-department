@@ -31,6 +31,8 @@ class SMMState(TypedDict):
     logs: Annotated[list[dict], operator.add]
     metrics: Annotated[list[dict], operator.add]
 
+    inject_fault: bool
+
 from langchain_core.messages import HumanMessage
 
 
@@ -48,5 +50,6 @@ def create_initial_state(task: str) -> SMMState:
         "revisions": 0,
         "status": "started",
         "logs": [],
-        "metrics": []
+        "metrics": [],
+        "inject_fault": False,
     }

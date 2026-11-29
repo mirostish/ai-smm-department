@@ -3,6 +3,8 @@ from src.schemas import CopywriterResult
 from src.prompts import COPYWRITER_PROMPT
 from src.agent_runner import call_agent
 
+import json
+
 
 def copywriter_node(state: SMMState) -> dict:
 
@@ -22,6 +24,32 @@ def copywriter_node(state: SMMState) -> dict:
         schema=CopywriterResult,
         state=current_state
     )
+
+    # Контролируемое внесение дефекта
+    # Только в первом черновике тестового сценария
+
+    if (
+        state.get("inject_fault", False)
+        and revision == 0
+    ):
+
+        result["posts"][0]["cta"] = ""
+
+        log["fault_injection"] = (
+            "CTA removed from the first draft"
+        )
+
+        log["result"] = result
+
+        message.content = json.dumps(
+            result,
+            ensure_ascii=False
+        )
+
+        print(
+            "[TEST] CTA intentionally removed "
+            "from the first post"
+        )
 
     print(f"Draft version: {revision + 1}")
 

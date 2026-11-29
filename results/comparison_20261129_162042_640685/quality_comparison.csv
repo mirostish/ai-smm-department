@@ -1,0 +1,10 @@
+,Single Prompt,Multi-Agent
+relevance,9.0,9.0
+plan_consistency,9.0,10.0
+practical_value,8.0,9.0
+creativity,7.0,7.0
+language_quality,9.0,9.0
+cta_quality,8.0,8.0
+platform_adaptation,8.0,9.0
+factual_reliability,10.0,10.0
+mean_score,8.5,8.88

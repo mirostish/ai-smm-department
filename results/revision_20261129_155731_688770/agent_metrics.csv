@@ -1,0 +1,4 @@
+agent,calls,latency_sec,input_tokens,output_tokens,total_tokens
+Strategist,1,41.95,956,1221,2177
+Copywriter,4,88.67,14317,2527,16844
+Editor,4,49.74,16773,1228,18001

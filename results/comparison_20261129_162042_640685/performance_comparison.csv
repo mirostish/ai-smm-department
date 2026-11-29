@@ -1,0 +1,3 @@
+approach,llm_calls,latency_sec,input_tokens,output_tokens,total_tokens
+Multi-Agent,4,90.858,8525,2777,11302
+Single Prompt,1,61.342,813,1992,2805

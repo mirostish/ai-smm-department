@@ -17,6 +17,9 @@ def run_pipeline(task, scenario="baseline"):
 
     initial_state = create_initial_state(task)
 
+    if scenario == "revision":
+        initial_state["inject_fault"] = True
+
     start = time.perf_counter()
 
     trace_id = None
