@@ -1,0 +1,91 @@
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+
+WeekDay = Literal[
+    "Понедельник",
+    "Вторник",
+    "Среда",
+    "Четверг",
+    "Пятница",
+    "Суббота",
+    "Воскресенье"
+]
+
+
+WEEK_ORDER = [
+    "Понедельник",
+    "Вторник",
+    "Среда",
+    "Четверг",
+    "Пятница",
+    "Суббота",
+    "Воскресенье"
+]
+
+
+class ContentPlanItem(BaseModel):
+    day: WeekDay
+    topic: str
+    format: str
+    objective: str
+    target_audience: str
+    key_message: str
+    cta: str
+
+
+class StrategyResult(BaseModel):
+    audience_analysis: str
+    communication_strategy: str
+
+    content_plan: list[ContentPlanItem] = Field(
+        min_length=7,
+        max_length=7
+    )
+
+    selected_days: list[WeekDay] = Field(
+        min_length=3,
+        max_length=3
+    )
+
+
+class Post(BaseModel):
+    day: WeekDay
+    topic: str
+    headline: str
+    text: str
+    cta: str
+
+
+class CopywriterResult(BaseModel):
+    posts: list[Post] = Field(
+        min_length=3,
+        max_length=3
+    )
+
+    revision_notes: list[str] = Field(
+        default_factory=list
+    )
+
+
+class EditorResult(BaseModel):
+    approved: bool
+    score: int = Field(ge=0, le=10)
+    strengths: list[str]
+    issues: list[str]
+    required_changes: list[str]
+
+
+class PublishedPost(BaseModel):
+    day: WeekDay
+    topic: str
+    text: str
+    hashtags: list[str]
+
+
+class PublisherResult(BaseModel):
+    posts: list[PublishedPost] = Field(
+        min_length=3,
+        max_length=3
+    )

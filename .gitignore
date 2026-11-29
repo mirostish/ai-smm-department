@@ -1,0 +1,33 @@
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Tests
+.pytest_cache/
+.coverage
+
+# Logs
+*.log
+
+# Model weights
+*.gguf
+*.safetensors
+*.bin
+
+# OS
+.DS_Store
+Thumbs.db

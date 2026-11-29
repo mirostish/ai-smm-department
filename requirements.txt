@@ -1,0 +1,11 @@
+langchain
+langchain-core
+langchain-ollama
+langgraph
+langfuse
+pydantic
+python-dotenv
+pandas
+matplotlib
+jupyter
+pytest

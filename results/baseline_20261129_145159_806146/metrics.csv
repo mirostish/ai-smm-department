@@ -1,0 +1,5 @@
+agent,revision,latency_sec,input_tokens,output_tokens,total_tokens
+Strategist,0,33.767,956,1163,2119
+Copywriter,0,22.129,1932,698,2630
+Editor,0,13.271,2597,390,2987
+Publisher,0,20.612,2787,625,3412
